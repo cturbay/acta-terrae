@@ -1,10 +1,11 @@
 ---
+import { siMastodon } from 'simple-icons';
 import Base from './Base.astro';
 import Compartilhar from '../components/Compartilhar.astro';
 // true = mostra a seção de comentários (o formulário ainda está desativado)
 const comentariosAbertos = true;
 import { ui } from '../i18n.js';
-const { titulo, secao, linhas = [], descricao, data, capa, capaAlt = '', capaLegenda, claro = false, lang = 'pt' } = Astro.props;
+const { titulo, secao, linhas = [], descricao, data, capa, capaAlt = '', capaLegenda, claro = false, lang = 'pt', mastodon } = Astro.props;
 const T = ui[lang];
 const slugOg = capa.split('/')[2];
 // os comentários são compartilhados entre os idiomas: usam sempre o endereço em português
@@ -29,7 +30,12 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
     <div class="corpo">
       <slot />
     </div>
-    <div class="fim-compart"><Compartilhar titulo={titulo} lang={lang} /></div>
+    <div class="fim-compart"><Compartilhar titulo={titulo} lang={lang} />
+      <p class="mastodon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siMastodon.path} /></svg>
+        {mastodon && <><a href={mastodon} target="_blank" rel="noopener">{T.comenteMastodon}</a> · </>}<a href="https://mastodon.social/@cturbay" target="_blank" rel="me noopener">{T.sigaMastodon}</a>
+      </p>
+    </div>
     {comentariosAbertos && (
     <section class="comentarios" id="comentarios" aria-labelledby="tit-coment" data-pagina={paginaComent} data-enviando={T.enviando} data-obrigado={T.obrigado} data-erro={T.erroEnvio}>
       <h2 id="tit-coment">{T.comentarios}</h2>
@@ -107,6 +113,10 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
   .topo-compart { display: flex; justify-content: center; margin: 2rem 0 1rem; padding: 0 1.25rem; }
   .fim-compart { max-width: 64rem; margin: 3rem auto 0; padding: 1.5rem 1.25rem 0; border-top: 1px solid var(--linha); }
   .fim-compart + .comentarios { margin-top: 1.5rem; }
+  .fim-compart .mastodon { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 1rem 0 0; font: .95rem/1.4 var(--sans); color: var(--suave); }
+  .fim-compart .mastodon svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+  .fim-compart .mastodon a { color: var(--tinta); text-underline-offset: 3px; }
+  .fim-compart .mastodon a:hover { color: var(--destaque); }
   .comentarios { max-width: 64rem; margin: 3rem auto 0; padding: 1.5rem 1.25rem 0; border-top: 1px solid var(--linha); }
   .comentarios h2 { margin: 0 0 .5rem; font: 700 .8rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
   .comentarios .aviso { font: .92rem var(--sans); color: var(--suave); margin: 0 0 1rem; }
