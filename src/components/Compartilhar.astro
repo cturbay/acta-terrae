@@ -1,5 +1,5 @@
 ---
-import { siWhatsapp, siTelegram, siReddit, siX } from 'simple-icons';
+import { siWhatsapp, siTelegram, siReddit, siX, siMastodon } from 'simple-icons';
 import { ui } from '../i18n.js';
 const { titulo, lang = 'pt' } = Astro.props;
 const T = ui[lang];
@@ -11,6 +11,7 @@ const redes = [
   { nome: 'Telegram', icone: siTelegram.path, href: `https://t.me/share/url?url=${u}&text=${t}` },
   { nome: 'Reddit', icone: siReddit.path, href: `https://www.reddit.com/submit?url=${u}&title=${t}` },
   { nome: 'X', icone: siX.path, href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { nome: 'Mastodon', icone: siMastodon.path, href: `https://mastodon.social/share?text=${t}%20${u}` },
   { nome: 'E-mail', icone: 'M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .9v.2l8 5.4 8-5.4v-.2l-.3-.4H4.3L4 6.4zm16 2.6-7.4 5a1 1 0 0 1-1.2 0L4 9v9h16V9z', href: `mailto:?subject=${t}&body=${u}` },
 ];
 ---
