@@ -186,6 +186,16 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
     .corpo figure.foto-cheia::after { background: radial-gradient(ellipse 36% 36% at 74% 27%, rgba(15,12,8,.5) 0%, rgba(15,12,8,.28) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.22); }
     .corpo figure.foto-cheia .frase p { font-size: clamp(1.7rem, 3vw, 2.6rem); }
   }
+  /* Variante com citação longa (parágrafo inteiro) */
+  .corpo figure.foto-cheia.longa .frase { position: static; height: auto; display: block; padding: 1.4rem 1.25rem; background: #1d1812; }
+  .corpo figure.foto-cheia.longa .frase p { max-width: 40rem; margin: 0 auto; text-align: left; font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
+  .corpo figure.foto-cheia.longa::after { display: none; }
+  @media (min-width: 56rem) {
+    .corpo figure.foto-cheia.longa img { height: clamp(520px, 80vh, 720px); }
+    .corpo figure.foto-cheia.longa::after { display: block; height: clamp(520px, 80vh, 720px); background: linear-gradient(to left, rgba(15,12,8,.82) 0%, rgba(15,12,8,.7) 34%, rgba(15,12,8,.25) 52%, rgba(15,12,8,0) 64%); }
+    .corpo figure.foto-cheia.longa .frase { position: absolute; height: clamp(520px, 80vh, 720px); display: flex; align-items: center; padding: 0 5vw 0 56%; background: none; }
+    .corpo figure.foto-cheia.longa .frase p { max-width: none; margin: 0; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.5; }
+  }
   .corpo figure.foto-cheia.sem-legenda { margin-bottom: 2.6rem; }
   .corpo figure.foto-cheia figcaption { max-width: 64rem; margin: .8rem auto 2.6rem; padding: 0 1.25rem; }
 
