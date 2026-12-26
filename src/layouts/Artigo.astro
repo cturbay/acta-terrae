@@ -212,6 +212,11 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
     .corpo figure.foto-cheia.texto-esq-baixo::after { background: radial-gradient(ellipse 40% 24% at 26% 82%, rgba(15,12,8,.5) 0%, rgba(15,12,8,.28) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.18); }
   }
   .corpo figure.foto-cheia.sem-texto::after { display: none; }
+  @media (min-width: 56rem) {
+    .corpo figure.foto-cheia.longa.esq .frase { padding: calc(clamp(520px, 80vh, 720px) * .68) 50% 0 4vw; align-items: flex-start; }
+    .corpo figure.foto-cheia.longa.esq .frase p { font-size: clamp(1.1rem, 1.55vw, 1.45rem); }
+    .corpo figure.foto-cheia.longa.esq::after { background: radial-gradient(ellipse 46% 30% at 26% 86%, rgba(15,12,8,.62) 0%, rgba(15,12,8,.38) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.12); }
+  }
   .corpo figure.foto-cheia.sem-legenda { margin-bottom: 2.6rem; }
   .corpo figure.foto-cheia figcaption { max-width: 64rem; margin: .8rem auto 2.6rem; padding: 0 1.25rem; }
 
