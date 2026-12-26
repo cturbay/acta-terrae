@@ -200,6 +200,9 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
     .corpo figure.foto-cheia.texto-baixo .frase { padding: 28% 4vw 0 58%; }
     .corpo figure.foto-cheia.texto-baixo::after { background: radial-gradient(ellipse 34% 34% at 78% 46%, rgba(15,12,8,.5) 0%, rgba(15,12,8,.28) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.22); }
   }
+  @media (min-width: 56rem) {
+    .corpo figure.foto-cheia.fonte-menor .frase p { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+  }
   .corpo figure.foto-cheia.sem-legenda { margin-bottom: 2.6rem; }
   .corpo figure.foto-cheia figcaption { max-width: 64rem; margin: .8rem auto 2.6rem; padding: 0 1.25rem; }
 
