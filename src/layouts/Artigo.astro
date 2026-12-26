@@ -197,8 +197,8 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
     .corpo figure.foto-cheia.longa .frase p { max-width: none; margin: 0; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.5; }
   }
   @media (min-width: 56rem) {
-    .corpo figure.foto-cheia.texto-baixo .frase { padding: 28% 4vw 0 58%; }
-    .corpo figure.foto-cheia.texto-baixo::after { background: radial-gradient(ellipse 34% 34% at 78% 46%, rgba(15,12,8,.5) 0%, rgba(15,12,8,.28) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.22); }
+    .corpo figure.foto-cheia.texto-baixo .frase { padding: calc(clamp(420px, 70vh, 640px) * .5) 4vw 0 58%; }
+    .corpo figure.foto-cheia.texto-baixo::after { background: radial-gradient(ellipse 34% 34% at 79% 64%, rgba(15,12,8,.5) 0%, rgba(15,12,8,.28) 60%, rgba(15,12,8,0) 100%), rgba(15,12,8,.22); }
   }
   @media (min-width: 56rem) {
     .corpo figure.foto-cheia.fonte-menor .frase p { font-size: clamp(1.4rem, 2.2vw, 2rem); }
