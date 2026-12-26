@@ -2,6 +2,23 @@
 // Para publicar uma nova: crie src/pages/reportagens/<slug>/index.astro e adicione um item aqui.
 export const reportagens = [
   {
+    slug: 'geleiras-tropicais-peru',
+    secao: 'Mudanças climáticas',
+    titulo: 'As mudanças climáticas globais e as geleiras tropicais do Peru',
+    resumo:
+      'Em Ancash, o degelo expõe rochas, altera a água e aumenta o alerta sobre as mudanças climáticas e seus efeitos.',
+    autor: 'Caio Gabrig Turbay',
+    data: 'Dezembro de 2026',
+    imagem: '/reportagens/geleiras-tropicais-peru/abertura.jpg',
+    en: {
+      secao: 'Climate change',
+      data: 'December 2026',
+      titulo: 'Global climate change and the tropical glaciers of Peru',
+      resumo:
+        'In Ancash, melting ice exposes rock, alters the water and raises the alarm about climate change and its effects.',
+    },
+  },
+  {
     slug: 'barreiras-costa-pataxo',
     secao: 'Território e história',
     titulo: 'As barreiras da Costa Pataxó',

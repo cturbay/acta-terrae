@@ -150,6 +150,7 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
   .corpo p { margin: 0 0 1.6rem; hyphens: auto; }
   .corpo > p:first-of-type::first-letter { float: left; font-family: var(--titulo); font-weight: 900; font-size: 6.2rem; line-height: .82; padding: .55rem .8rem 0 0; color: var(--destaque); }
   .corpo a { color: var(--destaque); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .corpo > h2 { margin: 3.2rem 0 1.1rem; font-family: var(--titulo); font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -.005em; }
   .corpo hr { border: 0; text-align: center; margin: 2.4rem 0; }
   .corpo hr::before { content: '· · ·'; letter-spacing: .6em; color: var(--suave); }
   .corpo figure { margin: 2.4rem 0; }
