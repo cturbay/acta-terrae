@@ -1,5 +1,5 @@
 ---
-import { siMastodon } from 'simple-icons';
+import { siMastodon, siInstagram } from 'simple-icons';
 import Base from './Base.astro';
 import Compartilhar from '../components/Compartilhar.astro';
 // true = mostra a seção de comentários (o formulário ainda está desativado)
@@ -34,6 +34,10 @@ const paginaComent = Astro.url.pathname.replace(/^\/en(?=\/)/, '');
       <p class="mastodon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siMastodon.path} /></svg>
         {mastodon && <><a href={mastodon} target="_blank" rel="noopener">{T.comenteMastodon}</a> · </>}<a href="https://mastodon.social/@cturbay" target="_blank" rel="me noopener">{T.sigaMastodon}</a>
+      </p>
+      <p class="mastodon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siInstagram.path} /></svg>
+        <a href="https://www.instagram.com/acta_terrae/" target="_blank" rel="noopener">{T.sigaInstagram}</a>
       </p>
     </div>
     {comentariosAbertos && (
